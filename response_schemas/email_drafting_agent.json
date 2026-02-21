@@ -1,0 +1,55 @@
+{
+  "agent_name": "Email Drafting Agent",
+  "agent_id": "699942deabb8260c38f4937b",
+  "description": "Generates highly personalized cold outreach emails using research data, tailoring messaging to each prospect's specific pain points, tech stack gaps, and business goals",
+  "agent_type": "json",
+  "accessor": "result",
+  "has_module_outputs": false,
+  "auto_generated": true,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "email_drafts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "prospect_name": {"type": "string"},
+                "company_name": {"type": "string"},
+                "subject_line": {"type": "string"},
+                "email_body": {"type": "string"},
+                "tone": {"type": "string"},
+                "key_personalization_points": {"type": "array", "items": {"type": "string"}},
+                "suggested_send_time": {"type": "string"}
+              },
+              "required": ["prospect_name", "company_name", "subject_line", "email_body", "tone", "key_personalization_points", "suggested_send_time"],
+              "additionalProperties": false
+            }
+          },
+          "campaign_summary": {"type": "string"}
+        },
+        "required": ["email_drafts", "campaign_summary"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "example_response": {
+    "email_drafts": [
+      {
+        "prospect_name": "John Smith",
+        "company_name": "Acme Corp",
+        "subject_line": "Quick thought on acmecorp.com's mobile experience",
+        "email_body": "Hi John, I noticed Acme Corp's website is built on WordPress...",
+        "tone": "Professional, consultative",
+        "key_personalization_points": ["WordPress tech stack", "Mobile responsiveness issues", "Recent Series A funding"],
+        "suggested_send_time": "Tuesday 9:00 AM EST"
+      }
+    ],
+    "campaign_summary": "Created 1 personalized outreach email targeting manufacturing companies."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "agent_name": "Email Delivery Agent",
+  "agent_id": "6999433b37b6d94b64a41ae1",
+  "description": "Sends human-approved personalized emails to prospects via Gmail, handles formatting and delivery confirmation",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "delivery_status": "string",
+    "recipient_email": "string",
+    "subject": "string",
+    "sent_at": "string",
+    "message_id": "string",
+    "error": "string"
+  },
+  "example_response": {
+    "delivery_status": "sample string",
+    "recipient_email": "sample string",
+    "subject": "sample string",
+    "sent_at": "sample string",
+    "message_id": "sample string",
+    "error": "sample string"
+  }
+}

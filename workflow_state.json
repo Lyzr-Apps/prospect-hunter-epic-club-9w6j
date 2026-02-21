@@ -1,0 +1,74 @@
+{
+  "app_name": "LeadFlow AI-Powered Lead Generation Platform",
+  "created_at": "2026-02-21",
+  "agents": {
+    "prospect_research_agent": {
+      "agent_id": "699942de711ecaca449d04b3",
+      "agent_name": "Prospect Research Agent",
+      "agent_type": "json",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "role": "sub_agent",
+      "parent_agent_id": "699942f4989b4f2ac3c26ba1",
+      "tools": [],
+      "has_module_outputs": false
+    },
+    "email_drafting_agent": {
+      "agent_id": "699942deabb8260c38f4937b",
+      "agent_name": "Email Drafting Agent",
+      "agent_type": "json",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.7,
+      "role": "sub_agent",
+      "parent_agent_id": "699942f4989b4f2ac3c26ba1",
+      "tools": [],
+      "has_module_outputs": false
+    },
+    "lead_campaign_manager": {
+      "agent_id": "699942f4989b4f2ac3c26ba1",
+      "agent_name": "Lead Campaign Manager",
+      "agent_type": "json",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "role": "manager",
+      "managed_agents": [
+        "699942de711ecaca449d04b3",
+        "699942deabb8260c38f4937b"
+      ],
+      "tools": [],
+      "has_module_outputs": false
+    },
+    "email_delivery_agent": {
+      "agent_id": "6999433b37b6d94b64a41ae1",
+      "agent_name": "Email Delivery Agent",
+      "agent_type": "json",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "role": "independent",
+      "tools": ["GMAIL_SEND_EMAIL"],
+      "has_module_outputs": false
+    },
+    "response_tracker_agent": {
+      "agent_id": "6999433c93fc697812ccae2f",
+      "agent_name": "Response Tracker Agent",
+      "agent_type": "json",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "role": "independent",
+      "tools": ["GMAIL_FETCH_EMAILS", "GOOGLECALENDAR_CREATE_EVENT"],
+      "has_module_outputs": false
+    }
+  },
+  "agent_ids": [
+    "699942de711ecaca449d04b3",
+    "699942deabb8260c38f4937b",
+    "699942f4989b4f2ac3c26ba1",
+    "6999433b37b6d94b64a41ae1",
+    "6999433c93fc697812ccae2f"
+  ]
+}

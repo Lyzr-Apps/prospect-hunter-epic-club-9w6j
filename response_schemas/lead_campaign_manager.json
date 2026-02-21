@@ -1,0 +1,95 @@
+{
+  "agent_name": "Lead Campaign Manager",
+  "agent_id": "699942f4989b4f2ac3c26ba1",
+  "description": "Coordinates prospect research and email draft generation, aggregates enriched prospect data with personalized email content for review",
+  "agent_type": "json",
+  "accessor": "result",
+  "has_module_outputs": false,
+  "auto_generated": true,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "campaign_results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "prospect": {
+                  "type": "object",
+                  "properties": {
+                    "company_name": {"type": "string"},
+                    "website_url": {"type": "string"},
+                    "industry": {"type": "string"},
+                    "company_size": {"type": "string"},
+                    "location": {"type": "string"},
+                    "tech_stack": {"type": "array", "items": {"type": "string"}},
+                    "pain_points": {"type": "array", "items": {"type": "string"}},
+                    "match_score": {"type": "number"},
+                    "key_contacts": {"type": "string"},
+                    "research_summary": {"type": "string"},
+                    "recent_news": {"type": "string"}
+                  },
+                  "required": ["company_name", "website_url", "industry", "company_size", "location", "tech_stack", "pain_points", "match_score", "key_contacts", "research_summary", "recent_news"],
+                  "additionalProperties": false
+                },
+                "email": {
+                  "type": "object",
+                  "properties": {
+                    "subject_line": {"type": "string"},
+                    "email_body": {"type": "string"},
+                    "tone": {"type": "string"},
+                    "key_personalization_points": {"type": "array", "items": {"type": "string"}},
+                    "suggested_send_time": {"type": "string"}
+                  },
+                  "required": ["subject_line", "email_body", "tone", "key_personalization_points", "suggested_send_time"],
+                  "additionalProperties": false
+                }
+              },
+              "required": ["prospect", "email"],
+              "additionalProperties": false
+            }
+          },
+          "total_prospects": {"type": "number"},
+          "campaign_summary": {"type": "string"},
+          "recommendations": {"type": "string"}
+        },
+        "required": ["campaign_results", "total_prospects", "campaign_summary", "recommendations"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "example_response": {
+    "campaign_results": [
+      {
+        "prospect": {
+          "company_name": "Acme Corp",
+          "website_url": "https://acmecorp.com",
+          "industry": "Manufacturing",
+          "company_size": "50-200 employees",
+          "location": "San Francisco, CA",
+          "tech_stack": ["WordPress", "PHP", "MySQL"],
+          "pain_points": ["Outdated design", "Slow load times", "Not mobile responsive"],
+          "match_score": 8,
+          "key_contacts": "John Smith, VP Marketing",
+          "research_summary": "Mid-size manufacturer with an outdated WordPress site.",
+          "recent_news": "Recently raised $5M Series A funding"
+        },
+        "email": {
+          "subject_line": "Quick thought on acmecorp.com's mobile experience",
+          "email_body": "Hi John, I noticed Acme Corp's website...",
+          "tone": "Professional, consultative",
+          "key_personalization_points": ["WordPress tech stack", "Mobile issues", "Series A funding"],
+          "suggested_send_time": "Tuesday 9:00 AM EST"
+        }
+      }
+    ],
+    "total_prospects": 1,
+    "campaign_summary": "Generated 1 prospect profile with personalized outreach email.",
+    "recommendations": "Focus on high-score prospects first. Consider A/B testing subject lines."
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "agent_name": "Response Tracker Agent",
+  "agent_id": "6999433c93fc697812ccae2f",
+  "description": "Fetches email responses from Gmail, categorizes replies (interested/not interested/needs follow-up), suggests follow-up timing and content, and schedules follow-up reminders on Google Calendar",
+  "agent_type": "json",
+  "accessor": "result",
+  "has_module_outputs": false,
+  "auto_generated": true,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "responses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "prospect_name": {"type": "string"},
+                "company_name": {"type": "string"},
+                "email": {"type": "string"},
+                "response_category": {"type": "string"},
+                "response_summary": {"type": "string"},
+                "original_subject": {"type": "string"},
+                "suggested_follow_up": {"type": "string"},
+                "follow_up_timing": {"type": "string"},
+                "calendar_event_created": {"type": "boolean"}
+              },
+              "required": ["prospect_name", "company_name", "email", "response_category", "response_summary", "original_subject", "suggested_follow_up", "follow_up_timing", "calendar_event_created"],
+              "additionalProperties": false
+            }
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "total_responses": {"type": "number"},
+              "interested": {"type": "number"},
+              "not_interested": {"type": "number"},
+              "needs_follow_up": {"type": "number"},
+              "out_of_office": {"type": "number"}
+            },
+            "required": ["total_responses", "interested", "not_interested", "needs_follow_up", "out_of_office"],
+            "additionalProperties": false
+          },
+          "next_actions": {"type": "string"}
+        },
+        "required": ["responses", "summary", "next_actions"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "example_response": {
+    "responses": [
+      {
+        "prospect_name": "John Smith",
+        "company_name": "Acme Corp",
+        "email": "john.smith@acmecorp.com",
+        "response_category": "interested",
+        "response_summary": "John replied positively and is open to a 15-minute call next week.",
+        "original_subject": "Quick thought on acmecorp.com's mobile experience",
+        "suggested_follow_up": "Great to hear! I've sent a calendar invite for Tuesday at 10 AM...",
+        "follow_up_timing": "Within 24 hours",
+        "calendar_event_created": true
+      }
+    ],
+    "summary": {
+      "total_responses": 1,
+      "interested": 1,
+      "not_interested": 0,
+      "needs_follow_up": 0,
+      "out_of_office": 0
+    },
+    "next_actions": "Schedule discovery call with John Smith at Acme Corp. Prepare portfolio examples from manufacturing sector."
+  }
+}

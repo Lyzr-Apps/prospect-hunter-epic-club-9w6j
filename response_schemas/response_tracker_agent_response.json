@@ -1,0 +1,54 @@
+{
+  "agent_name": "Response Tracker Agent",
+  "agent_id": "6999433c93fc697812ccae2f",
+  "description": "Fetches email responses from Gmail, categorizes replies (interested/not interested/needs follow-up), suggests follow-up timing and content, and schedules follow-up reminders on Google Calendar",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "responses": [
+      {
+        "prospect_name": "string",
+        "company_name": "string",
+        "email": "string",
+        "response_category": "string",
+        "response_summary": "string",
+        "original_subject": "string",
+        "suggested_follow_up": "string",
+        "follow_up_timing": "string",
+        "calendar_event_created": "boolean"
+      }
+    ],
+    "summary": {
+      "total_responses": "number",
+      "interested": "number",
+      "not_interested": "number",
+      "needs_follow_up": "number",
+      "out_of_office": "number"
+    },
+    "next_actions": "string"
+  },
+  "example_response": {
+    "responses": [
+      {
+        "prospect_name": "sample string",
+        "company_name": "sample string",
+        "email": "sample string",
+        "response_category": "sample string",
+        "response_summary": "sample string",
+        "original_subject": "sample string",
+        "suggested_follow_up": "sample string",
+        "follow_up_timing": "sample string",
+        "calendar_event_created": false
+      }
+    ],
+    "summary": {
+      "total_responses": 0,
+      "interested": 0,
+      "not_interested": 0,
+      "needs_follow_up": 0,
+      "out_of_office": 0
+    },
+    "next_actions": "sample string"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "agent_name": "Email Delivery Agent",
+  "agent_id": "6999433b37b6d94b64a41ae1",
+  "description": "Sends human-approved personalized emails to prospects via Gmail, handles formatting and delivery confirmation",
+  "agent_type": "json",
+  "accessor": "result",
+  "has_module_outputs": false,
+  "auto_generated": true,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "delivery_status": {"type": "string"},
+          "recipient_email": {"type": "string"},
+          "subject": {"type": "string"},
+          "sent_at": {"type": "string"},
+          "message_id": {"type": "string"},
+          "error": {"type": "string"}
+        },
+        "required": ["delivery_status", "recipient_email", "subject", "sent_at", "message_id", "error"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "example_response": {
+    "delivery_status": "sent",
+    "recipient_email": "john.smith@acmecorp.com",
+    "subject": "Quick thought on acmecorp.com's mobile experience",
+    "sent_at": "2026-02-21T09:00:00Z",
+    "message_id": "msg_abc123",
+    "error": ""
+  }
+}

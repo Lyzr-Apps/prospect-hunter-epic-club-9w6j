@@ -1,0 +1,98 @@
+{
+  "workflow": {
+    "name": "LeadFlow AI-Powered Lead Generation Platform",
+    "description": "Multi-agent workflow for B2B lead generation: prospect research, personalized email drafting, email delivery via Gmail, and response tracking with follow-up scheduling",
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Prospect Criteria",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Lead Campaign Manager",
+        "nodeCategory": "agent",
+        "agent_id": "699942f4989b4f2ac3c26ba1",
+        "agent_name": "Lead Campaign Manager",
+        "description": "Coordinates prospect research and email draft generation, aggregates enriched prospect data with personalized email content for review",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.3,
+        "managed_agents": [
+          {"agent_id": "699942de711ecaca449d04b3", "name": "Prospect Research Agent"},
+          {"agent_id": "699942deabb8260c38f4937b", "name": "Email Drafting Agent"}
+        ]
+      },
+      {
+        "id": "research_agent",
+        "type": "Agent",
+        "label": "Prospect Research Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699942de711ecaca449d04b3",
+        "agent_name": "Prospect Research Agent",
+        "description": "Researches target companies by analyzing their website, tech stack, recent news, industry positioning, and identifies web development pain points",
+        "provider": "perplexity",
+        "model": "sonar-pro",
+        "temperature": 0.2,
+        "is_sub_agent": true,
+        "parent_agent_id": "699942f4989b4f2ac3c26ba1"
+      },
+      {
+        "id": "drafting_agent",
+        "type": "Agent",
+        "label": "Email Drafting Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699942deabb8260c38f4937b",
+        "agent_name": "Email Drafting Agent",
+        "description": "Generates highly personalized cold outreach emails using research data, tailoring messaging to each prospect's specific pain points, tech stack gaps, and business goals",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.7,
+        "is_sub_agent": true,
+        "parent_agent_id": "699942f4989b4f2ac3c26ba1"
+      },
+      {
+        "id": "delivery_agent",
+        "type": "Agent",
+        "label": "Email Delivery Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6999433b37b6d94b64a41ae1",
+        "agent_name": "Email Delivery Agent",
+        "description": "Sends human-approved personalized emails to prospects via Gmail, handles formatting and delivery confirmation",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "tools": ["GMAIL_SEND_EMAIL"]
+      },
+      {
+        "id": "tracker_agent",
+        "type": "Agent",
+        "label": "Response Tracker Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6999433c93fc697812ccae2f",
+        "agent_name": "Response Tracker Agent",
+        "description": "Fetches email responses from Gmail, categorizes replies, suggests follow-up timing and content, and schedules follow-up reminders on Google Calendar",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.3,
+        "tools": ["GMAIL_FETCH_EMAILS", "GOOGLECALENDAR_CREATE_EVENT"]
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Results Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {"source": "input_node", "target": "manager_agent"},
+      {"source": "manager_agent", "target": "research_agent"},
+      {"source": "manager_agent", "target": "drafting_agent"},
+      {"source": "manager_agent", "target": "delivery_agent"},
+      {"source": "delivery_agent", "target": "tracker_agent"},
+      {"source": "tracker_agent", "target": "output_node"}
+    ]
+  }
+}

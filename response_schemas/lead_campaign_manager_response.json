@@ -1,0 +1,78 @@
+{
+  "agent_name": "Lead Campaign Manager",
+  "agent_id": "699942f4989b4f2ac3c26ba1",
+  "description": "Coordinates prospect research and email draft generation, aggregates enriched prospect data with personalized email content for review",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "campaign_results": [
+      {
+        "prospect": {
+          "company_name": "string",
+          "website_url": "string",
+          "industry": "string",
+          "company_size": "string",
+          "location": "string",
+          "tech_stack": [
+            "string"
+          ],
+          "pain_points": [
+            "string"
+          ],
+          "match_score": "number",
+          "key_contacts": "string",
+          "research_summary": "string",
+          "recent_news": "string"
+        },
+        "email": {
+          "subject_line": "string",
+          "email_body": "string",
+          "tone": "string",
+          "key_personalization_points": [
+            "string"
+          ],
+          "suggested_send_time": "string"
+        }
+      }
+    ],
+    "total_prospects": "number",
+    "campaign_summary": "string",
+    "recommendations": "string"
+  },
+  "example_response": {
+    "campaign_results": [
+      {
+        "prospect": {
+          "company_name": "sample string",
+          "website_url": "sample string",
+          "industry": "sample string",
+          "company_size": "sample string",
+          "location": "sample string",
+          "tech_stack": [
+            "sample string"
+          ],
+          "pain_points": [
+            "sample string"
+          ],
+          "match_score": 0,
+          "key_contacts": "sample string",
+          "research_summary": "sample string",
+          "recent_news": "sample string"
+        },
+        "email": {
+          "subject_line": "sample string",
+          "email_body": "sample string",
+          "tone": "sample string",
+          "key_personalization_points": [
+            "sample string"
+          ],
+          "suggested_send_time": "sample string"
+        }
+      }
+    ],
+    "total_prospects": 0,
+    "campaign_summary": "sample string",
+    "recommendations": "sample string"
+  }
+}
